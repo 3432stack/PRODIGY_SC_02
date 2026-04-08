@@ -16,15 +16,16 @@ second_frame.place(relx = 0.2, rely = 0.6)
 third_frame = ct.CTkFrame(master= window, width= 400, height = 300, border_color= "darkgreen", border_width= 1)
 third_frame.place(relx = 0.6, rely = 0.6)
 
+label_path = ct.CTkLabel(master= first_frame, text= "", text_color = "green",)
+label_path.place(relx = 0.3, rely = 0.4)
+
 global_path = None
 
+
 def upload_img():
-    label_path = ct.CTkLabel(master= first_frame, text= "", text_color = "green",)
-    label_path.place(relx = 0.3, rely = 0.4)
     global global_path
     img_path = ct.filedialog.askopenfilename()
-    label_path = ct.CTkLabel(master= first_frame, text= img_path, text_color = "green",)
-    label_path.place(relx = 0.3, rely = 0.4)
+    label_path.configure(text = img_path, text_color = "green")
     global_path = img_path 
 
 
